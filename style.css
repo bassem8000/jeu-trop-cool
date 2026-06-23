@@ -1,0 +1,68 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    touch-action: none; /* Empêche totalement le téléphone de scroller ou de zoomer en jouant */
+}
+
+body {
+    background: linear-gradient(135deg, #ff007f, #7f00ff, #00ffff, #ff007f);
+    background-size: 400% 400%;
+    animation: neonGradient 8s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    font-family: 'Courier New', Courier, monospace;
+    overflow: hidden;
+}
+
+@keyframes neonGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.game-container {
+    border: 4px dashed #fff;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+    background-color: #1a1a2e;
+    width: 95%;
+    max-width: 800px; /* Taille max sur PC, s'adaptera sur mobile */
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#flash-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: white;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.flash-animation {
+    animation: arcadeFlash 0.4s ease-out;
+}
+
+@keyframes arcadeFlash {
+    0% { opacity: 0; background-color: #fff; }
+    15% { opacity: 1; background-color: #fff; }
+    30% { opacity: 1; background-color: #000; }
+    45% { opacity: 1; background-color: #fff; }
+    60% { opacity: 1; background-color: #000; }
+    75% { opacity: 0.8; background-color: #fff; }
+    100% { opacity: 0; }
+}
